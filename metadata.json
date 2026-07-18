@@ -1,0 +1,6 @@
+{
+  "name": "Urban Style",
+  "description": "Urban Style — Banco de Dados + Sistema Completo de Vendas e Entregas",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

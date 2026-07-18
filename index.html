@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Style | Moda Minimalista Premium</title>
+    <meta name="description" content="Vista seu estilo. Viva sua essência. Compre roupas modernas, confortáveis e premium na Urban Style. Frete grátis para todo o Brasil.">
+    
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Dexie.js (IndexedDB wrapper) -->
+    <script src="https://unpkg.com/dexie@latest/dist/dexie.js"></script>
+    
+    <!-- Database Layer -->
+    <script src="db.js"></script>
+    
+    <!-- Lucide Icons (loaded via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="#" class="logo" id="site-logo">
+                Urban<span>Style</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#categorias">Categorias</a></li>
+                    <li><a href="#colecoes">Coleções</a></li>
+                    <li><a href="#loja">Loja</a></li>
+                    <li><a href="#galeria">Galeria</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-actions">
+                <a href="#loja" class="nav-actions-btn" id="search-trigger" aria-label="Pesquisar produtos">
+                    <i data-lucide="search"></i>
+                </a>
+                <button class="nav-actions-btn" id="cart-toggle" aria-label="Ver carrinho de compras">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="cart-count-badge" style="display: none;">0</span>
+                </button>
+                <button class="nav-actions-btn" id="user-toggle" aria-label="Minha Conta">
+                    <i data-lucide="user"></i>
+                </button>
+                <button class="nav-actions-btn menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="close-menu" id="close-menu" aria-label="Fechar menu">
+            <i data-lucide="x" style="width: 28px; height: 28px;"></i>
+        </button>
+        <ul class="mobile-menu-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#categorias">Categorias</a></li>
+            <li><a href="#colecoes">Coleções</a></li>
+            <li><a href="#loja">Loja</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+        <div style="margin-top: auto; display: flex; flex-direction: column; gap: 1rem;">
+            <button class="btn btn-dark w-full" id="cart-toggle-mobile">
+                <i data-lucide="shopping-bag" style="margin-right: 8px;"></i> Carrinho (<span class="cart-count-badge">0</span>)
+            </button>
+            <button class="btn btn-light w-full" id="user-toggle-mobile">
+                <i data-lucide="user" style="margin-right: 8px;"></i> Minha Conta
+            </button>
+        </div>
+    </div>
+
+    <!-- 1. Página Inicial (Hero) -->
+    <section class="hero" id="inicio">
+        <img class="hero-bg" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1800&auto=format&fit=crop" alt="Coleção Streetwear Urban Style">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Vista seu estilo.<br>Viva sua essência.</h1>
+            <p class="hero-subtitle">Roupas modernas, confortáveis e feitas para acompanhar todos os seus momentos.</p>
+            <div class="hero-buttons">
+                <a href="#loja" class="btn btn-dark">Comprar Agora</a>
+                <a href="#colecoes" class="btn btn-light">Explorar Coleção</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Role para Explorar</span>
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Sobre a Marca -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content scroll-anim">
+                    <span class="section-label">A Nossa História</span>
+                    <h2 class="about-title">Estilo que une conforto e inovação.</h2>
+                    <p class="about-text">
+                        A Urban Style nasceu do desejo de criar peças de vestuário que combinem estética premium e funcionalidade diária. Inspirados na sofisticação urbana e na energia do esporte moderno, criamos peças duráveis e versáteis que empoderam sua jornada diária.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <h4>Tecnologia e Tecidos</h4>
+                            <p>Fibras inteligentes de alta tecnologia para regulação térmica e secagem rápida.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Design Exclusivo</h4>
+                            <p>Modelagens minimalistas atemporais desenhadas para vestir com excelência.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Sustentabilidade</h4>
+                            <p>Cadeia produtiva transparente com matérias-primas orgânicas e recicladas.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Conforto Absoluto</h4>
+                            <p>Costuras planas e toques macios para máxima liberdade em qualquer estilo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image-wrapper scroll-anim" style="transition-delay: 0.2s;">
+                    <img class="about-image" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop" alt="Loja física Urban Style">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Categorias de Produtos -->
+    <section class="categories" id="categorias">
+        <div class="container">
+            <div class="section-header scroll-anim">
+                <span class="section-label">Estilos</span>
+                <h2 class="section-title">Categorias</h2>
+            </div>
+            
+            <div class="categories-grid">
+                <!-- Camisetas -->
+                <div class="category-card scroll-anim">
+                    <img class="category-img" src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop" alt="Camisetas">
+                    <div class="category-overlay"></div>
+                    <div class="category-info">
+                        <h3 class="category-name">Camisetas</h3>
+                        <p class="category-desc">Algodão premium, cortes modernos e caimento perfeito.</p>
+                        <a href="#loja" class="btn btn-light btn-sm" onclick="activeCategory='camisetas'; renderProducts();">Ver Produtos</a>
+                    </div>
+                </div>
+                <!-- Calças -->
+                <div class="category-card scroll-anim" style="transition-delay: 0.1s;">
+                    <img class="category-img" src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=600&auto=format&fit=crop" alt="Calças">
+                    <div class="category-overlay"></div>
+                    <div class="category-info">
+                        <h3 class="category-name">Calças</h3>
+                        <p class="category-desc">Calças cargo, joggers e chinos com elastano para movimento.</p>
+                        <a href="#loja" class="btn btn-light btn-sm" onclick="activeCategory='calcas'; renderProducts();">Ver Produtos</a>
+                    </div>
+                </div>
+                <!-- Moletons -->
+                <div class="category-card scroll-anim" style="transition-delay: 0.2s;">
+                    <img class="category-img" src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop" alt="Moletons">
+                    <div class="category-overlay"></div>
+                    <div class="category-info">
+                        <h3 class="category-name">Moletons</h3>
+                        <p class="category-desc">Maxi-moletons e blusas aconchegantes com forro flanelado.</p>
+                        <a href="#loja" class="btn btn-light btn-sm" onclick="activeCategory='moletons'; renderProducts();">Ver Produtos</a>
+                    </div>
+                </div>
+                <!-- Jaquetas -->
+                <div class="category-card scroll-anim" style="transition-delay: 0.3s;">
+                    <img class="category-img" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=600&auto=format&fit=crop" alt="Jaquetas">
+                    <div class="category-overlay"></div>
+                    <div class="category-info">
+                        <h3 class="category-name">Jaquetas</h3>
+                        <p class="category-desc">Windbreakers leves, puffers térmicos e corta-ventos modernos.</p>
+                        <a href="#loja" class="btn btn-light btn-sm" onclick="activeCategory='jaquetas'; renderProducts();">Ver Produtos</a>
+                    </div>
+                </div>
+                <!-- Shorts -->
+                <div class="category-card scroll-anim">
+                    <img class="category-img" src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=600&auto=format&fit=crop" alt="Shorts">
+                    <div class="category-overlay"></div>
+                    <div class="category-info">
+                        <h3 class="category-name">Shorts</h3>
+                        <p class="category-desc">Tactel leve, tecidos esportivos respiráveis e casuais.</p>
+                        <a href="#loja" class="btn btn-light btn-sm" onclick="activeCategory='shorts'; renderProducts();">Ver Produtos</a>
+                    </div>
+                </div>
+                <!-- Tênis -->
+                <div class="category-card scroll-anim" style="transition-delay: 0.1s;">
+                    <img class="category-img" src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=600&auto=format&fit=crop" alt="Tênis">
+                    <div class="category-overlay"></div>
+                    <div class="category-info">
+                        <h3 class="category-name">Tênis</h3>
+                        <p class="category-desc">Sapatilhas e sneakers minimalistas de sola responsiva.</p>
+                        <a href="#loja" class="btn btn-light btn-sm" onclick="activeCategory='tenis'; renderProducts();">Ver Produtos</a>
+                    </div>
+                </div>
+                <!-- Acessórios -->
+                <div class="category-card scroll-anim" style="transition-delay: 0.2s;">
+                    <img class="category-img" src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?q=80&w=600&auto=format&fit=crop" alt="Acessórios">
+                    <div class="category-overlay"></div>
+                    <div class="category-info">
+                        <h3 class="category-name">Acessórios</h3>
+                        <p class="category-desc">Bonés estruturados, mochilas e meias de alta performance.</p>
+                        <a href="#loja" class="btn btn-light btn-sm" onclick="activeCategory='acessorios'; renderProducts();">Ver Produtos</a>
+                    </div>
+                </div>
+                <!-- Coleções Especiais -->
+                <div class="category-card scroll-anim" style="transition-delay: 0.3s;">
+                    <img class="category-img" src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=600&auto=format&fit=crop" alt="Coleções Especiais">
+                    <div class="category-overlay"></div>
+                    <div class="category-info">
+                        <h3 class="category-name">Especiais</h3>
+                        <p class="category-desc">Lançamentos conceituais e parcerias colaborativas exclusivas.</p>
+                        <a href="#loja" class="btn btn-light btn-sm" onclick="activeCategory='colecoes'; renderProducts();">Ver Produtos</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Produtos em Destaque (will be hydrated from IndexedDB) -->
+    <section class="featured-products">
+        <div class="container">
+            <div class="section-header scroll-anim">
+                <span class="section-label">Mais Desejados</span>
+                <h2 class="section-title">Produtos em Destaque</h2>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Camiseta Premium Oversized (Mocked for speed and index layouts) -->
+                <div class="product-card scroll-anim" data-product-id="1" data-selected-size="P" data-selected-color="Bege">
+                    <div class="product-image-container">
+                        <span class="product-badge">Mais Vendido</span>
+                        <img class="product-image" src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop" alt="Camiseta Premium Oversized">
+                        <div class="product-quick-add">
+                            <button class="btn btn-accent btn-sm w-full" onclick="quickAdd(1)">
+                                <i data-lucide="shopping-cart" style="width:16px;height:16px;margin-right:8px"></i> Adicionar ao Carrinho
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category-row">
+                            <span class="product-category">Camisetas</span>
+                            <div class="product-rating">
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                            </div>
+                        </div>
+                        <h3 class="product-title">Camiseta Premium Oversized</h3>
+                        <p class="product-description">Algodão premium de alta gramatura e corte oversized moderno, garantindo caimento estruturado e confortável.</p>
+                        <div class="product-selectors">
+                            <div class="colors-row">
+                                <span class="selector-label">Cor:</span>
+                                <div class="colors-list">
+                                    <span class="color-option active" style="background-color: #E6DFD3;" title="Bege" onclick="selectProductColor(event, 1, 'Bege')"></span>
+                                    <span class="color-option" style="background-color: #111111;" title="Preto" onclick="selectProductColor(event, 1, 'Preto')"></span>
+                                    <span class="color-option" style="background-color: #FFFFFF; border: 1px solid #ddd;" title="Branco" onclick="selectProductColor(event, 1, 'Branco')"></span>
+                                </div>
+                            </div>
+                            <div class="sizes-row">
+                                <span class="selector-label">Tamanho:</span>
+                                <div class="sizes-list">
+                                    <span class="size-option active" onclick="selectProductSize(event, 1, 'P')">P</span>
+                                    <span class="size-option" onclick="selectProductSize(event, 1, 'M')">M</span>
+                                    <span class="size-option" onclick="selectProductSize(event, 1, 'G')">G</span>
+                                    <span class="size-option" onclick="selectProductSize(event, 1, 'GG')">GG</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="product-price">R$ 129,90</span>
+                            <button class="btn btn-dark btn-circle" onclick="quickAdd(1)" title="Adicionar ao carrinho">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moletom Urban Basic -->
+                <div class="product-card scroll-anim" style="transition-delay: 0.1s;" data-product-id="2" data-selected-size="P" data-selected-color="Cinza">
+                    <div class="product-image-container">
+                        <span class="product-badge">Essencial</span>
+                        <img class="product-image" src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop" alt="Moletom Urban Basic">
+                        <div class="product-quick-add">
+                            <button class="btn btn-accent btn-sm w-full" onclick="quickAdd(2)">
+                                <i data-lucide="shopping-cart" style="width:16px;height:16px;margin-right:8px"></i> Adicionar ao Carrinho
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category-row">
+                            <span class="product-category">Moletons</span>
+                            <div class="product-rating">
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                            </div>
+                        </div>
+                        <h3 class="product-title">Moletom Urban Basic</h3>
+                        <p class="product-description">Interior flanelado ultra macio, capuz forrado e acabamento premium para os dias frios.</p>
+                        <div class="product-selectors">
+                            <div class="colors-row">
+                                <span class="selector-label">Cor:</span>
+                                <div class="colors-list">
+                                    <span class="color-option active" style="background-color: #A9A9A9;" title="Cinza" onclick="selectProductColor(event, 2, 'Cinza')"></span>
+                                    <span class="color-option" style="background-color: #111111;" title="Preto" onclick="selectProductColor(event, 2, 'Preto')"></span>
+                                </div>
+                            </div>
+                            <div class="sizes-row">
+                                <span class="selector-label">Tamanho:</span>
+                                <div class="sizes-list">
+                                    <span class="size-option active" onclick="selectProductSize(event, 2, 'P')">P</span>
+                                    <span class="size-option" onclick="selectProductSize(event, 2, 'M')">M</span>
+                                    <span class="size-option" onclick="selectProductSize(event, 2, 'G')">G</span>
+                                    <span class="size-option" onclick="selectProductSize(event, 2, 'GG')">GG</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="product-price">R$ 199,90</span>
+                            <button class="btn btn-dark btn-circle" onclick="quickAdd(2)" title="Adicionar ao carrinho">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calça Cargo Street -->
+                <div class="product-card scroll-anim" style="transition-delay: 0.2s;" data-product-id="3" data-selected-size="38" data-selected-color="Bege">
+                    <div class="product-image-container">
+                        <span class="product-badge">Tendência</span>
+                        <img class="product-image" src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=600&auto=format&fit=crop" alt="Calça Cargo Street">
+                        <div class="product-quick-add">
+                            <button class="btn btn-accent btn-sm w-full" onclick="quickAdd(3)">
+                                <i data-lucide="shopping-cart" style="width:16px;height:16px;margin-right:8px"></i> Adicionar ao Carrinho
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category-row">
+                            <span class="product-category">Calças</span>
+                            <div class="product-rating">
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#e5e5e7;stroke:#e5e5e7"></i>
+                            </div>
+                        </div>
+                        <h3 class="product-title">Calça Cargo Street</h3>
+                        <p class="product-description">Tecido ripstop resistente, modelagem cargo moderna com bolsos utilitários e ajuste no tornozelo.</p>
+                        <div class="product-selectors">
+                            <div class="colors-row">
+                                <span class="selector-label">Cor:</span>
+                                <div class="colors-list">
+                                    <span class="color-option active" style="background-color: #D8C3A5;" title="Bege" onclick="selectProductColor(event, 3, 'Bege')"></span>
+                                    <span class="color-option" style="background-color: #111111;" title="Preto" onclick="selectProductColor(event, 3, 'Preto')"></span>
+                                </div>
+                            </div>
+                            <div class="sizes-row">
+                                <span class="selector-label">Tamanho:</span>
+                                <div class="sizes-list">
+                                    <span class="size-option active" onclick="selectProductSize(event, 3, '38')">38</span>
+                                    <span class="size-option" onclick="selectProductSize(event, 3, '40')">40</span>
+                                    <span class="size-option" onclick="selectProductSize(event, 3, '42')">42</span>
+                                    <span class="size-option" onclick="selectProductSize(event, 3, '44')">44</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="product-price">R$ 179,90</span>
+                            <button class="btn btn-dark btn-circle" onclick="quickAdd(3)" title="Adicionar ao carrinho">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jaqueta Windbreaker Minimal -->
+                <div class="product-card scroll-anim" style="transition-delay: 0.3s;" data-product-id="4" data-selected-size="P" data-selected-color="Preto">
+                    <div class="product-image-container">
+                        <span class="product-badge">Novo</span>
+                        <img class="product-image" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=600&auto=format&fit=crop" alt="Jaqueta Windbreaker Minimal">
+                        <div class="product-quick-add">
+                            <button class="btn btn-accent btn-sm w-full" onclick="quickAdd(4)">
+                                <i data-lucide="shopping-cart" style="width:16px;height:16px;margin-right:8px"></i> Adicionar ao Carrinho
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category-row">
+                            <span class="product-category">Jaquetas</span>
+                            <div class="product-rating">
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                                <i data-lucide="star" style="width:14px;height:14px;fill:#F5A623;stroke:#F5A623"></i>
+                            </div>
+                        </div>
+                        <h3 class="product-title">Jaqueta Windbreaker</h3>
+                        <p class="product-description">Tecido impermeável ultraleve, zíper selado e capuz ajustável. Perfeita para sobreposição.</p>
+                        <div class="product-selectors">
+                            <div class="colors-row">
+                                <span class="selector-label">Cor:</span>
+                                <div class="colors-list">
+                                    <span class="color-option active" style="background-color: #111111;" title="Preto" onclick="selectProductColor(event, 4, 'Preto')"></span>
+                                    <span class="color-option" style="background-color: #E5E5E5;" title="Cinza Claro" onclick="selectProductColor(event, 4, 'Cinza Claro')"></span>
+                                </div>
+                            </div>
+                            <div class="sizes-row">
+                                <span class="selector-label">Tamanho:</span>
+                                <div class="sizes-list">
+                                    <span class="size-option active" onclick="selectProductSize(event, 4, 'P')">P</span>
+                                    <span class="size-option" onclick="selectProductSize(event, 4, 'M')">M</span>
+                                    <span class="size-option" onclick="selectProductSize(event, 4, 'G')">G</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="product-price">R$ 249,90</span>
+                            <button class="btn btn-dark btn-circle" onclick="quickAdd(4)" title="Adicionar ao carrinho">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Coleções -->
+    <section class="collections" id="colecoes">
+        <div class="container">
+            <div class="section-header scroll-anim">
+                <span class="section-label">Conceito</span>
+                <h2 class="section-title">Nossas Coleções</h2>
+            </div>
+            
+            <div class="collections-grid">
+                <!-- Nova Coleção -->
+                <div class="collection-card scroll-anim">
+                    <img class="collection-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop" alt="Nova Coleção">
+                    <div class="collection-overlay"></div>
+                    <div class="collection-info">
+                        <h3 class="collection-title">Nova Coleção</h3>
+                        <p class="collection-phrase">Tons terrosos e designs adaptados ao cotidiano.</p>
+                        <a href="#loja" class="btn btn-light" onclick="activeCategory='todos'; renderProducts();">Comprar Coleção</a>
+                    </div>
+                </div>
+                <!-- Linha Esportiva -->
+                <div class="collection-card scroll-anim" style="transition-delay: 0.1s;">
+                    <img class="collection-img" src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=1000&auto=format&fit=crop" alt="Linha Esportiva">
+                    <div class="collection-overlay"></div>
+                    <div class="collection-info">
+                        <h3 class="collection-title">Linha Esportiva</h3>
+                        <p class="collection-phrase">Performance excepcional para elevar seu treino diário.</p>
+                        <a href="#loja" class="btn btn-light" onclick="activeCategory='shorts'; renderProducts();">Comprar Coleção</a>
+                    </div>
+                </div>
+                <!-- Streetwear -->
+                <div class="collection-card scroll-anim">
+                    <img class="collection-img" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1000&auto=format&fit=crop" alt="Streetwear">
+                    <div class="collection-overlay"></div>
+                    <div class="collection-info">
+                        <h3 class="collection-title">Streetwear</h3>
+                        <p class="collection-phrase">Estilo urbano autêntico para quem dita tendências.</p>
+                        <a href="#loja" class="btn btn-light" onclick="activeCategory='colecoes'; renderProducts();">Comprar Coleção</a>
+                    </div>
+                </div>
+                <!-- Básicos Premium -->
+                <div class="collection-card scroll-anim" style="transition-delay: 0.1s;">
+                    <img class="collection-img" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=1000&auto=format&fit=crop" alt="Básicos Premium">
+                    <div class="collection-overlay"></div>
+                    <div class="collection-info">
+                        <h3 class="collection-title">Básicos Premium</h3>
+                        <p class="collection-phrase">A elegância da simplicidade com tecidos de alta qualidade.</p>
+                        <a href="#loja" class="btn btn-light" onclick="activeCategory='todos'; renderProducts();">Comprar Coleção</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Galeria -->
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <div class="section-header scroll-anim">
+                <span class="section-label">Lookbook</span>
+                <h2 class="section-title">Galeria de Estilos</h2>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item scroll-anim">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=600&auto=format&fit=crop" alt="Lookbook 1">
+                    <div class="gallery-item-overlay">Modelagem Premium</div>
+                </div>
+                <div class="gallery-item scroll-anim" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop" alt="Lookbook 2">
+                    <div class="gallery-item-overlay">Texturas Orgânicas</div>
+                </div>
+                <div class="gallery-item scroll-anim" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=600&auto=format&fit=crop" alt="Lookbook 3">
+                    <div class="gallery-item-overlay">Mínimo Detalhe</div>
+                </div>
+                <div class="gallery-item scroll-anim" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=600&auto=format&fit=crop" alt="Lookbook 4">
+                    <div class="gallery-item-overlay">Ambiente Urban</div>
+                </div>
+                <div class="gallery-item scroll-anim">
+                    <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?q=80&w=800&auto=format&fit=crop" alt="Lookbook 5">
+                    <div class="gallery-item-overlay">Corte Conforto</div>
+                </div>
+                <div class="gallery-item scroll-anim" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1505022810475-02096a2bc202?q=80&w=600&auto=format&fit=crop" alt="Lookbook 6">
+                    <div class="gallery-item-overlay">Qualidade Ímpar</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Depoimentos dos Clientes -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header scroll-anim">
+                <span class="section-label">Opiniões</span>
+                <h2 class="section-title">Quem veste, aprova</h2>
+            </div>
+            
+            <div class="testimonials-carousel scroll-anim">
+                <!-- Card 1 -->
+                <div class="testimonial-card active">
+                    <div class="testimonial-stars">
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                    </div>
+                    <p class="testimonial-quote">"Roupas com qualidade incrível e muito conforto."</p>
+                    <span class="testimonial-author">Matheus S.</span>
+                </div>
+                <!-- Card 2 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                    </div>
+                    <p class="testimonial-quote">"O estilo da marca combina com tudo."</p>
+                    <span class="testimonial-author">Amanda L.</span>
+                </div>
+                <!-- Card 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                        <i data-lucide="star" style="fill:#F5A623;stroke:#F5A623"></i>
+                    </div>
+                    <p class="testimonial-quote">"Entrega rápida e produtos excelentes."</p>
+                    <span class="testimonial-author">Thiago M.</span>
+                </div>
+            </div>
+            
+            <div class="carousel-controls scroll-anim">
+                <button class="carousel-btn" id="prev-testimonial" aria-label="Depoimento anterior">
+                    <i data-lucide="arrow-left"></i>
+                </button>
+                <button class="carousel-btn" id="next-testimonial" aria-label="Próximo depoimento">
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Loja Online (Catálogo completo interativo) -->
+    <section class="shop" id="loja">
+        <div class="container">
+            <div class="section-header scroll-anim">
+                <span class="section-label">Nosso Catálogo</span>
+                <h2 class="section-title">Loja Online</h2>
+            </div>
+            
+            <div class="shop-controls scroll-anim">
+                <!-- Search -->
+                <div class="search-wrapper">
+                    <i class="search-icon" data-lucide="search"></i>
+                    <input type="text" id="search-products" class="search-input" placeholder="Buscar produtos, categorias...">
+                </div>
+                <!-- Filters chips -->
+                <div class="filter-chips" id="filter-chips">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+            
+            <div class="products-grid scroll-anim" id="products-grid">
+                <!-- Loaded dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Newsletter -->
+    <section class="newsletter">
+        <div class="container newsletter-container scroll-anim">
+            <h2 class="newsletter-title">Receba novidades da nossa coleção</h2>
+            <p class="newsletter-desc">Cadastre-se para receber acesso prioritário a lançamentos exclusivos e ofertas especiais.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <div class="input-row">
+                    <input type="text" id="news-name" class="newsletter-input" placeholder="Seu Nome" required>
+                    <input type="email" id="news-email" class="newsletter-input" placeholder="Seu E-mail" required>
+                </div>
+                <button type="submit" class="btn btn-dark" style="align-self: center;">Inscrever-se</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 10. Contato -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Info Panel -->
+                <div class="contact-info-panel scroll-anim">
+                    <div>
+                        <h2 class="contact-title">Fale Conosco</h2>
+                        <p class="contact-desc">Estamos aqui para ajudar você a encontrar o seu caimento e responder a qualquer dúvida.</p>
+                    </div>
+                    
+                    <div class="contact-details">
+                        <div class="detail-item">
+                            <i data-lucide="phone"></i>
+                            <div>
+                                <h5>WhatsApp</h5>
+                                <p><a href="https://wa.me/5511999999999" target="_blank">+55 (11) 99999-9999</a></p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i data-lucide="instagram"></i>
+                            <div>
+                                <h5>Instagram</h5>
+                                <p><a href="https://instagram.com/urbanstyle" target="_blank">@urbanstyle</a></p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i data-lucide="map-pin"></i>
+                            <div>
+                                <h5>Endereço da Loja</h5>
+                                <p>Av. Paulista, 1000 - Bela Vista, São Paulo - SP, 01310-100</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i data-lucide="clock"></i>
+                            <div>
+                                <h5>Horário de Funcionamento</h5>
+                                <p>Segunda a Sábado: 10:00 às 22:00 | Domingo: 14:00 às 20:00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" class="social-btn" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="social-btn" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="social-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    </div>
+                    
+                    <!-- Map wrapper -->
+                    <div class="map-wrapper">
+                        <iframe class="map-iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975765080034!2d-46.6521903!3d-23.5649176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776f!2sAv.%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001310-100!5e0!3m2!1spt-BR!2sbr!4v1689620000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                <!-- Form Panel -->
+                <div class="contact-form-panel scroll-anim" style="transition-delay: 0.2s;">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="contact-name">Nome Completo</label>
+                            <input type="text" id="contact-name" class="form-input" placeholder="Seu nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">E-mail</label>
+                            <input type="email" id="contact-email" class="form-input" placeholder="seu.email@exemplo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Assunto</label>
+                            <input type="text" id="contact-subject" class="form-input" placeholder="Dúvida, troca, sugestão...">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Mensagem</label>
+                            <textarea id="contact-message" class="form-input" rows="6" placeholder="Escreva sua mensagem aqui..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-dark w-full mt-2">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Drawer (Sidebar slide-out) -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Carrinho</h3>
+            <button class="close-cart" id="close-cart" aria-label="Fechar carrinho">
+                <i data-lucide="x" style="width: 24px; height: 24px;"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items list -->
+        <div class="cart-items" id="cart-items">
+            <!-- Loaded dynamically via JS -->
+        </div>
+        
+        <!-- Cart Footer / Subtotal -->
+        <div class="cart-footer">
+            <div class="cart-subtotal-row">
+                <span class="cart-subtotal-label">Subtotal:</span>
+                <span class="cart-subtotal" id="cart-subtotal">R$ 0,00</span>
+            </div>
+            <button class="btn btn-dark w-full" onclick="checkout()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <!-- User Account Drawer (Sidebar slide-out) -->
+    <div class="user-overlay" id="user-overlay"></div>
+    <div class="user-drawer" id="user-drawer">
+        <div class="user-header">
+            <h3 id="user-drawer-title">Minha Conta</h3>
+            <button class="close-user" id="close-user" aria-label="Fechar conta">
+                <i data-lucide="x" style="width: 24px; height: 24px;"></i>
+            </button>
+        </div>
+        
+        <div class="user-body">
+            <!-- Logged Out View -->
+            <div id="user-logged-out-view">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Entrar</button>
+                    <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Criar Conta</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">E-mail</label>
+                        <input type="email" id="login-email" class="form-input" placeholder="seu.email@exemplo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Senha</label>
+                        <input type="password" id="login-password" class="form-input" placeholder="Sua senha" required>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-full mt-2">Entrar</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="reg-name">Nome Completo</label>
+                        <input type="text" id="reg-name" class="form-input" placeholder="Seu nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">E-mail</label>
+                        <input type="email" id="reg-email" class="form-input" placeholder="seu.email@exemplo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone">Celular / WhatsApp</label>
+                        <input type="tel" id="reg-phone" class="form-input" placeholder="(11) 99999-9999" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Senha</label>
+                        <input type="password" id="reg-password" class="form-input" placeholder="Crie uma senha" required>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-full mt-2">Criar Conta</button>
+                </form>
+            </div>
+
+            <!-- Logged In View -->
+            <div id="user-logged-in-view" class="hidden">
+                <div class="user-profile-header" style="background: linear-gradient(135deg, #1E293B, #0F172A); padding: 1.5rem; border-radius: 16px; border: 1px solid #334155; margin-bottom: 1.5rem; position: relative; overflow: hidden;">
+                    <!-- Ambient subtle decoration glow -->
+                    <div style="position: absolute; top: -50px; right: -50px; width: 120px; height: 120px; background: rgba(99, 102, 241, 0.15); filter: blur(30px); border-radius: 50%; pointer-events: none;"></div>
+                    
+                    <div style="display: flex; align-items: center; gap: 1rem; z-index: 2; position: relative;">
+                        <div class="user-avatar" style="width: 52px; height: 52px; background: #6366F1; color: #FFFFFF; display: flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: 0 4px 14px rgba(99,102,241,0.4);">
+                            <i data-lucide="user" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div class="user-info-text">
+                            <h4 id="logged-user-name" style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: #F8FAFC; margin-bottom: 0.2rem; margin-top: 0;">Olá, Cliente</h4>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                                <p id="logged-user-email" style="font-size: 0.8rem; color: #94A3B8; margin: 0; word-break: break-all;">cliente@email.com</p>
+                                <span id="user-role-badge" style="font-size: 0.65rem; background: rgba(99, 102, 241, 0.15); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.3); padding: 0.1rem 0.5rem; border-radius: 50px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Cliente</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Back button to return to Bento Menu (only visible when in subpages) -->
+                <div id="account-back-bar" style="margin-bottom: 1.25rem; display: none;">
+                    <button onclick="goBackToAccountMenu()" style="background: rgba(30, 41, 59, 0.6); border: 1px solid #334155; color: #94A3B8; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem; font-weight: 700; font-size: 0.8rem; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.05em; transition: all 0.2s;" onmouseover="this.style.color='#F8FAFC'; this.style.background='#334155'" onmouseout="this.style.color='#94A3B8'; this.style.background='rgba(30, 41, 59, 0.6)'">
+                        <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i> Voltar ao Menu
+                    </button>
+                </div>
+
+                <!-- Bento Grid Menu -->
+                <div id="account-menu-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-bottom: 1.5rem;">
+                    <div class="menu-grid-card" onclick="openAccountSubpage('orders')" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.6rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.borderColor='#6366F1'; this.style.background='#1F2937'" onmouseout="this.style.transform='none'; this.style.borderColor='#1E293B'; this.style.background='#111827'">
+                        <div style="width: 44px; height: 44px; background: rgba(99, 102, 241, 0.1); color: #6366F1; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="package" style="width: 22px; height: 22px;"></i>
+                        </div>
+                        <span style="font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: #E2E8F0; text-transform: uppercase; letter-spacing: 0.05em;">Meus Pedidos</span>
+                    </div>
+                    
+                    <div class="menu-grid-card" onclick="openAccountSubpage('reviews')" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.6rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.borderColor='#F59E0B'; this.style.background='#1F2937'" onmouseout="this.style.transform='none'; this.style.borderColor='#1E293B'; this.style.background='#111827'">
+                        <div style="width: 44px; height: 44px; background: rgba(245, 158, 11, 0.1); color: #F59E0B; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="star" style="width: 22px; height: 22px;"></i>
+                        </div>
+                        <span style="font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: #E2E8F0; text-transform: uppercase; letter-spacing: 0.05em;">Avaliações</span>
+                    </div>
+
+                    <div class="menu-grid-card" onclick="openAccountSubpage('profile')" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.6rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.borderColor='#3B82F6'; this.style.background='#1F2937'" onmouseout="this.style.transform='none'; this.style.borderColor='#1E293B'; this.style.background='#111827'">
+                        <div style="width: 44px; height: 44px; background: rgba(59, 130, 246, 0.1); color: #3B82F6; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="user" style="width: 22px; height: 22px;"></i>
+                        </div>
+                        <span style="font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: #E2E8F0; text-transform: uppercase; letter-spacing: 0.05em;">Meus Dados</span>
+                    </div>
+
+                    <div class="menu-grid-card" onclick="openAccountSubpage('address')" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.6rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.borderColor='#10B981'; this.style.background='#1F2937'" onmouseout="this.style.transform='none'; this.style.borderColor='#1E293B'; this.style.background='#111827'">
+                        <div style="width: 44px; height: 44px; background: rgba(16, 185, 129, 0.1); color: #10B981; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="map-pin" style="width: 22px; height: 22px;"></i>
+                        </div>
+                        <span style="font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: #E2E8F0; text-transform: uppercase; letter-spacing: 0.05em;">Endereço</span>
+                    </div>
+
+                    <div class="menu-grid-card" onclick="openAccountSubpage('password')" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.6rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.borderColor='#8B5CF6'; this.style.background='#1F2937'" onmouseout="this.style.transform='none'; this.style.borderColor='#1E293B'; this.style.background='#111827'">
+                        <div style="width: 44px; height: 44px; background: rgba(139, 92, 246, 0.1); color: #8B5CF6; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="lock" style="width: 22px; height: 22px;"></i>
+                        </div>
+                        <span style="font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: #E2E8F0; text-transform: uppercase; letter-spacing: 0.05em;">Alterar Senha</span>
+                    </div>
+
+                    <div class="menu-grid-card" onclick="openAccountSubpage('support')" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.6rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.borderColor='#EC4899'; this.style.background='#1F2937'" onmouseout="this.style.transform='none'; this.style.borderColor='#1E293B'; this.style.background='#111827'">
+                        <div style="width: 44px; height: 44px; background: rgba(236, 72, 153, 0.1); color: #EC4899; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="message-circle" style="width: 22px; height: 22px;"></i>
+                        </div>
+                        <span style="font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: #E2E8F0; text-transform: uppercase; letter-spacing: 0.05em;">Suporte / FAQ</span>
+                    </div>
+
+                    <div class="menu-grid-card" id="admin-drawer-btn" onclick="openAdminPanelDirectly()" style="display: none; background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.6rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)'; this.style.borderColor='#EF4444'; this.style.background='#1F2937'" onmouseout="this.style.transform='none'; this.style.borderColor='#1E293B'; this.style.background='#111827'">
+                        <div style="width: 44px; height: 44px; background: rgba(239, 68, 68, 0.1); color: #EF4444; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="settings" style="width: 22px; height: 22px;"></i>
+                        </div>
+                        <span style="font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: #E2E8F0; text-transform: uppercase; letter-spacing: 0.05em;">Painel Admin</span>
+                    </div>
+                </div>
+
+                <!-- SUBPAGES SECTIONS -->
+
+                <!-- 1. Orders Section -->
+                <div id="account-orders-section" class="account-section hidden">
+                    <div id="orders-list-container">
+                        <!-- Loaded dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- 2. Address Section -->
+                <div id="account-address-section" class="account-section hidden" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem;">
+                    <h4 style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0; margin-bottom: 1rem; color: #F8FAFC; display: flex; align-items: center; gap: 0.4rem;">
+                        📍 Endereço de Entrega
+                    </h4>
+                    <form id="address-form" onsubmit="handleSaveAddress(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="form-group-row" style="display: flex; gap: 0.75rem;">
+                            <div class="form-group" style="flex: 2; display: flex; flex-direction: column; gap: 0.3rem;">
+                                <label for="addr-cep" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">CEP</label>
+                                <input type="text" id="addr-cep" class="form-input" placeholder="00000-000" maxlength="9" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                            </div>
+                            <div class="form-group" style="flex: 1; align-self: flex-end;">
+                                <button type="button" class="btn btn-accent btn-sm w-full" style="height: 42px; border-radius: 8px; text-transform: none; padding: 0; font-size: 0.85rem; background: #6366F1; color: #FFFFFF; font-weight: bold; border: none; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#4F46E5'" onmouseout="this.style.background='#6366F1'" onclick="autofillAddress(document.getElementById('addr-cep').value)">Buscar</button>
+                            </div>
+                        </div>
+                        <div class="form-group" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                            <label for="addr-street" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Rua / Logradouro</label>
+                            <input type="text" id="addr-street" class="form-input" placeholder="Ex: Avenida Paulista" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                        </div>
+                        <div class="form-group-row" style="display: flex; gap: 0.75rem;">
+                            <div class="form-group" style="flex: 1; display: flex; flex-direction: column; gap: 0.3rem;">
+                                <label for="addr-number" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Número</label>
+                                <input type="text" id="addr-number" class="form-input" placeholder="123" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                            </div>
+                            <div class="form-group" style="flex: 2; display: flex; flex-direction: column; gap: 0.3rem;">
+                                <label for="addr-complement" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Complemento</label>
+                                <input type="text" id="addr-complement" class="form-input" placeholder="Ex: Apto 42, Bloco B" style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                            </div>
+                        </div>
+                        <div class="form-group" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                            <label for="addr-neighborhood" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Bairro</label>
+                            <input type="text" id="addr-neighborhood" class="form-input" placeholder="Ex: Centro" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                        </div>
+                        <div class="form-group-row" style="display: flex; gap: 0.75rem;">
+                            <div class="form-group" style="flex: 2; display: flex; flex-direction: column; gap: 0.3rem;">
+                                <label for="addr-city" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Cidade</label>
+                                <input type="text" id="addr-city" class="form-input" placeholder="Ex: São Paulo" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                            </div>
+                            <div class="form-group" style="flex: 1; display: flex; flex-direction: column; gap: 0.3rem;">
+                                <label for="addr-state" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">UF</label>
+                                <input type="text" id="addr-state" class="form-input" placeholder="SP" maxlength="2" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-dark w-full mt-2" style="background: #F8FAFC; color: #0F172A; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#E2E8F0'" onmouseout="this.style.background='#F8FAFC'">
+                            Salvar Endereço
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 3. Profile Section -->
+                <div id="account-profile-section" class="account-section hidden" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem;">
+                    <h4 style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0; margin-bottom: 1rem; color: #F8FAFC; display: flex; align-items: center; gap: 0.4rem;">
+                        👤 Meus Dados
+                    </h4>
+                    <form id="profile-edit-form" onsubmit="handleSaveProfile(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="form-group" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                            <label for="prof-name" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Nome Completo</label>
+                            <input type="text" id="prof-name" class="form-input" placeholder="Seu nome completo" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                        </div>
+                        <div class="form-group" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                            <label for="prof-email" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">E-mail (Login)</label>
+                            <input type="email" id="prof-email" class="form-input" placeholder="seu.email@exemplo.com" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;" disabled title="O e-mail de login não pode ser alterado por segurança.">
+                        </div>
+                        <div class="form-group" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                            <label for="prof-phone" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Celular / WhatsApp</label>
+                            <input type="tel" id="prof-phone" class="form-input" placeholder="(11) 99999-9999" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                        </div>
+                        <button type="submit" class="btn btn-dark w-full mt-2" style="background: #F8FAFC; color: #0F172A; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#E2E8F0'" onmouseout="this.style.background='#F8FAFC'">
+                            Salvar Alterações
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 4. Password Section -->
+                <div id="account-password-section" class="account-section hidden" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem;">
+                    <h4 style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0; margin-bottom: 1rem; color: #F8FAFC; display: flex; align-items: center; gap: 0.4rem;">
+                        🔒 Redefinir Senha
+                    </h4>
+                    <form id="profile-password-form" onsubmit="handleResetPassword(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="form-group" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                            <label for="prof-curr-pass" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Senha Atual</label>
+                            <input type="password" id="prof-curr-pass" class="form-input" placeholder="Digite sua senha atual" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                        </div>
+                        <div class="form-group" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                            <label for="prof-new-pass" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Nova Senha</label>
+                            <input type="password" id="prof-new-pass" class="form-input" placeholder="Crie uma nova senha" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                        </div>
+                        <div class="form-group" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                            <label for="prof-conf-pass" style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Confirmar Nova Senha</label>
+                            <input type="password" id="prof-conf-pass" class="form-input" placeholder="Repita a nova senha" required style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box;">
+                        </div>
+                        <button type="submit" class="btn btn-accent w-full mt-2" style="background: #6366F1; color: #FFFFFF; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#4F46E5'" onmouseout="this.style.background='#6366F1'">
+                            Atualizar Senha
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 5. Reviews Section -->
+                <div id="account-reviews-section" class="account-section hidden" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem;">
+                    <h4 style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0; margin-bottom: 0.5rem; color: #F8FAFC; display: flex; align-items: center; gap: 0.4rem;">
+                        ⭐ Minhas Avaliações
+                    </h4>
+                    <p style="font-size: 0.78rem; color: #94A3B8; margin: 0 0 1rem 0; line-height: 1.4;">Confira as avaliações que você enviou sobre nossos produtos.</p>
+                    <div id="reviews-list-container" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <!-- Dynamically filled via JS -->
+                    </div>
+                </div>
+
+                <!-- 6. Support Section -->
+                <div id="account-support-section" class="account-section hidden" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1.25rem;">
+                    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem;">
+                        <div style="width: 52px; height: 52px; background: rgba(16, 185, 129, 0.1); color: #10B981; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                            <i data-lucide="message-circle" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-family: var(--font-display); font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0; margin-bottom: 0.4rem; color: #F8FAFC;">
+                                Suporte & FAQ
+                            </h4>
+                            <p style="font-size: 0.8rem; color: #94A3B8; margin: 0; line-height: 1.5;">Nosso time de atendimento está pronto para tirar suas dúvidas e auxiliar com seus pedidos.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <a href="https://wa.me/5511999999999" target="_blank" class="btn" style="background: #10B981; color: #FFFFFF; font-weight: bold; border: none; padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: background 0.2s;" onmouseover="this.style.background='#059669'" onmouseout="this.style.background='#10B981'">
+                            <i data-lucide="phone-call" style="width: 14px; height: 14px;"></i> Chamar no WhatsApp
+                        </a>
+                        <button onclick="showToast('O Chat Online está indisponível no momento. Por favor, utilize o WhatsApp.')" class="btn" style="background: #1E293B; color: #F8FAFC; border: 1px solid #334155; padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: background 0.2s;" onmouseover="this.style.background='#334155'" onmouseout="this.style.background='#1E293B'">
+                            <i data-lucide="message-square" style="width: 14px; height: 14px;"></i> Abrir Chat Online
+                        </button>
+                    </div>
+                    <div style="border-top: 1px solid #1E293B; padding-top: 1rem;">
+                        <h5 style="font-size: 0.8rem; font-weight: 700; color: #F8FAFC; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.5rem 0;">Perguntas Frequentes</h5>
+                        <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                            <details style="background: #1F2937; border: 1px solid #374151; border-radius: 8px; padding: 0.6rem;">
+                                <summary style="font-size: 0.75rem; font-weight: 700; color: #E2E8F0; cursor: pointer; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                                    <span>Como rastrear meu pedido?</span>
+                                    <i data-lucide="chevron-down" style="width: 12px; height: 12px; color: #94A3B8;"></i>
+                                </summary>
+                                <p style="font-size: 0.72rem; color: #94A3B8; margin-top: 0.4rem; margin-bottom: 0; line-height: 1.4;">Assim que seu pedido for despachado, você receberá o código de rastreamento por e-mail para acompanhamento.</p>
+                            </details>
+                            <details style="background: #1F2937; border: 1px solid #374151; border-radius: 8px; padding: 0.6rem;">
+                                <summary style="font-size: 0.75rem; font-weight: 700; color: #E2E8F0; cursor: pointer; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                                    <span>Qual o prazo de entrega?</span>
+                                    <i data-lucide="chevron-down" style="width: 12px; height: 12px; color: #94A3B8;"></i>
+                                </summary>
+                                <p style="font-size: 0.72rem; color: #94A3B8; margin-top: 0.4rem; margin-bottom: 0; line-height: 1.4;">O prazo depende do CEP e do método de envio selecionado (PAC ou SEDEX) no momento do pagamento.</p>
+                            </details>
+                            <details style="background: #1F2937; border: 1px solid #374151; border-radius: 8px; padding: 0.6rem;">
+                                <summary style="font-size: 0.75rem; font-weight: 700; color: #E2E8F0; cursor: pointer; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                                    <span>Como funciona a troca?</span>
+                                    <i data-lucide="chevron-down" style="width: 12px; height: 12px; color: #94A3B8;"></i>
+                                </summary>
+                                <p style="font-size: 0.72rem; color: #94A3B8; margin-top: 0.4rem; margin-bottom: 0; line-height: 1.4;">Você tem até 7 dias corridos após a entrega para solicitar a troca do produto de forma totalmente gratuita.</p>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-light w-full mt-6" style="border-color: #ff3b30; color: #ff3b30; background: transparent; border-radius: 8px; font-weight: 700;" onclick="handleLogout()">Sair da Conta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification for Adding Items -->
+    <div class="notification-toast" id="notification-toast">
+        Produto adicionado ao carrinho!
+    </div>
+
+    <!-- ======== Checkout Modal (Multi-Step) ======== -->
+    <div class="checkout-modal-overlay" id="checkout-modal">
+        <div class="checkout-modal-box">
+            <!-- Header -->
+            <div class="checkout-modal-header">
+                <div class="checkout-steps-indicator">
+                    <div class="checkout-step-indicator" title="Resumo">1</div>
+                    <div class="checkout-step-line"></div>
+                    <div class="checkout-step-indicator" title="Endereço">2</div>
+                    <div class="checkout-step-line"></div>
+                    <div class="checkout-step-indicator" title="Frete">3</div>
+                    <div class="checkout-step-line"></div>
+                    <div class="checkout-step-indicator" title="Pagamento">4</div>
+                    <div class="checkout-step-line"></div>
+                    <div class="checkout-step-indicator" title="Confirmação">5</div>
+                </div>
+                <button class="checkout-close-btn" onclick="closeCheckoutModal()" aria-label="Fechar checkout">
+                    <i data-lucide="x" style="width:20px;height:20px"></i>
+                </button>
+            </div>
+            <div class="checkout-modal-title-bar">
+                <h3 id="checkout-step-title">Resumo do Pedido</h3>
+            </div>
+            <!-- Body -->
+            <div class="checkout-modal-body" id="checkout-body"></div>
+        </div>
+    </div>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="logo footer-brand-logo">Urban<span>Style</span></h3>
+                    <p class="footer-brand-desc">Moda minimalista premium desenhada com alma urbana e conforto esportivo. Feito para acompanhar seu movimento.</p>
+                    <div class="footer-brand-socials">
+                        <a href="#" class="footer-social-btn"><i data-lucide="instagram" style="width: 18px; height: 18px;"></i></a>
+                        <a href="#" class="footer-social-btn"><i data-lucide="facebook" style="width: 18px; height: 18px;"></i></a>
+                        <a href="#" class="footer-social-btn"><i data-lucide="twitter" style="width: 18px; height: 18px;"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h4>Links Rápidos</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">Sobre a Marca</a></li>
+                        <li><a href="#categorias">Categorias</a></li>
+                        <li><a href="#loja">Loja Online</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4>Suporte</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#contato">Fale Conosco</a></li>
+                        <li><a href="#">FAQ / Ajuda</a></li>
+                        <li><a href="#">Tabela de Tamanhos</a></li>
+                        <li><a href="#">Rastreamento de Pedido</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4>Políticas</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#">Política de Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Políticas de Privacidade</a></li>
+                        <li><a href="#">Entregas e Prazos</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Urban Style. Todos os direitos reservados.</p>
+                <p>Criado com sofisticação urbana.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Reviews List Modal -->
+    <div id="product-reviews-list-modal" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9998; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+        <div style="background: #0B0F17; border: 1px solid #1E293B; border-radius: 16px; padding: 1.75rem; width: 90%; max-width: 580px; max-height: 85vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); position: relative; display: flex; flex-direction: column; gap: 1.5rem;">
+            <button onclick="closeProductReviewsModal()" style="position: absolute; top: 1.25rem; right: 1.25rem; background: none; border: none; color: #94A3B8; cursor: pointer; padding: 0.2rem; transition: color 0.2s;" onmouseover="this.style.color='#F8FAFC'" onmouseout="this.style.color='#94A3B8'">
+                <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+            </button>
+            
+            <!-- Modal Header / Product Summary -->
+            <div id="reviews-modal-header-info" style="display: flex; gap: 1rem; align-items: center; border-bottom: 1px solid #1E293B; padding-bottom: 1.25rem;">
+                <img id="reviews-modal-product-img" src="" alt="" style="width: 70px; height: 70px; object-fit: cover; border-radius: 8px; border: 1px solid #1E293B;">
+                <div style="flex: 1; min-width: 0;">
+                    <span id="reviews-modal-product-category" style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6366F1;">Categoria</span>
+                    <h4 id="reviews-modal-product-name" style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: #F8FAFC; margin: 0.15rem 0 0.3rem 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Nome do Produto</h4>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span id="reviews-modal-avg-badge" style="font-size: 0.9rem; font-weight: 700; color: #F59E0B; background: rgba(245, 158, 11, 0.1); padding: 0.1rem 0.4rem; border-radius: 4px;">4.5</span>
+                        <div id="reviews-modal-avg-stars" style="display: flex; gap: 0.1rem;"></div>
+                        <span id="reviews-modal-count" style="font-size: 0.75rem; color: #94A3B8;">(0 avaliações)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rating breakdown metrics -->
+            <div id="reviews-breakdown-container" style="background: #111827; border: 1px solid #1E293B; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                <div style="font-size: 0.72rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Distribuição de Notas</div>
+                <div style="display: flex; flex-direction: column; gap: 0.4rem;" id="reviews-stars-breakdown">
+                    <!-- Dynamic breakdown lines here -->
+                </div>
+            </div>
+
+            <!-- Actions row -->
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1E293B; padding-bottom: 0.75rem;">
+                <h5 style="font-size: 0.9rem; font-weight: 700; color: #F8FAFC; margin: 0;">Opiniões dos Clientes</h5>
+                <button id="write-review-modal-btn" onclick="openWriteReviewFromProductModal()" style="background: #6366F1; color: #fff; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; gap: 0.3rem;" onmouseover="this.style.background='#4F46E5'" onmouseout="this.style.background='#6366F1'">
+                    <i data-lucide="star" style="width: 12px; height: 12px; fill: currentColor;"></i> Avaliar Produto
+                </button>
+            </div>
+
+            <!-- List of Reviews -->
+            <div id="reviews-modal-list-wrapper" style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 250px; overflow-y: auto; padding-right: 0.25rem;">
+                <!-- Review cards populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Review Modal -->
+    <div id="review-modal" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+        <div style="background: #111827; border: 1px solid #1E293B; border-radius: 16px; padding: 2rem; width: 90%; max-width: 440px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); position: relative; display: flex; flex-direction: column; gap: 1.25rem;">
+            <button onclick="closeReviewModal()" style="position: absolute; top: 1.25rem; right: 1.25rem; background: none; border: none; color: #94A3B8; cursor: pointer; padding: 0.2rem; transition: color 0.2s;" onmouseover="this.style.color='#F8FAFC'" onmouseout="this.style.color='#94A3B8'">
+                <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+            </button>
+            <div>
+                <h4 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: #F8FAFC; margin-top: 0; margin-bottom: 0.3rem;">Avaliar Produto</h4>
+                <p id="review-modal-product-name" style="font-size: 0.82rem; color: #6366F1; font-weight: 600; margin: 0; word-break: break-word;">Nome do Produto</p>
+            </div>
+            
+            <form id="product-review-form" onsubmit="submitProductReview(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+                <input type="hidden" id="review-product-id">
+                <input type="hidden" id="review-rating-value" value="5">
+                
+                <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                    <label style="font-size: 0.72rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Sua Nota</label>
+                    <div id="review-stars-selector" style="display: flex; gap: 0.5rem; align-items: center;">
+                        <button type="button" onclick="setReviewRating(1)" class="review-star-btn" style="background: none; border: none; padding: 0.2rem; cursor: pointer; color: #F59E0B;"><i data-lucide="star" style="width: 24px; height: 24px; fill: #F59E0B;"></i></button>
+                        <button type="button" onclick="setReviewRating(2)" class="review-star-btn" style="background: none; border: none; padding: 0.2rem; cursor: pointer; color: #F59E0B;"><i data-lucide="star" style="width: 24px; height: 24px; fill: #F59E0B;"></i></button>
+                        <button type="button" onclick="setReviewRating(3)" class="review-star-btn" style="background: none; border: none; padding: 0.2rem; cursor: pointer; color: #F59E0B;"><i data-lucide="star" style="width: 24px; height: 24px; fill: #F59E0B;"></i></button>
+                        <button type="button" onclick="setReviewRating(4)" class="review-star-btn" style="background: none; border: none; padding: 0.2rem; cursor: pointer; color: #F59E0B;"><i data-lucide="star" style="width: 24px; height: 24px; fill: #F59E0B;"></i></button>
+                        <button type="button" onclick="setReviewRating(5)" class="review-star-btn" style="background: none; border: none; padding: 0.2rem; cursor: pointer; color: #F59E0B;"><i data-lucide="star" style="width: 24px; height: 24px; fill: #F59E0B;"></i></button>
+                    </div>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                    <label for="review-comment" style="font-size: 0.72rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">Comentário</label>
+                    <textarea id="review-comment" required rows="4" placeholder="Conte o que achou do produto, qualidade, conforto, etc..." style="width: 100%; background: #1F2937; border: 1px solid #374151; color: #F8FAFC; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.85rem; outline: none; box-sizing: border-box; line-height: 1.4; resize: none;"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-dark w-full mt-2" style="background: #F8FAFC; color: #0F172A; border: none; padding: 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#E2E8F0'" onmouseout="this.style.background='#F8FAFC'">
+                    Enviar Avaliação
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App JS logic -->
+    <script src="app.js"></script>
+</body>
+</html>
